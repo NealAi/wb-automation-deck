@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能做自动化的不止一个，为什么主线是 WorkBuddy</title>
+<style>
+  :root{
+    --bg:#F5F7F8;--ink:#1F2329;--dim:#8A929C;--line:#E6EAEE;
+    --a:#16C79A;--b:#3B82F6;--c:#D97706;--warn:#DC2626;--ok:#16A34A;
+    --card:#FFFFFF;--cardline:#E6EAEE;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:space-evenly;
+    padding:clamp(20px,3vh,40px) clamp(26px,3vw,64px);gap:clamp(10px,1.6vh,22px)}
+  .slide.on{display:flex}
+  .kicker{font-size:clamp(11px,.95vw,14px);letter-spacing:.3em;color:var(--dim)}
+  h1{margin:.3em 0 0;font-size:clamp(24px,3vw,44px);font-weight:800;line-height:1.12}
+  h1 em{font-style:normal;color:var(--a)}
+  .sub{color:var(--dim);margin:.5em 0 0;font-size:clamp(12px,1.15vw,17px)}
+
+  table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.15vw,18px)}
+  th,td{padding:clamp(16px,3.3vh,38px) clamp(6px,.7vw,12px);text-align:left;
+    border-bottom:1px solid var(--line);vertical-align:middle}
+  td .tb{width:26px;height:26px;border-radius:7px;background:transparent;object-fit:contain;padding:0;margin-right:9px;vertical-align:-6px;box-shadow:0 0 0 1px rgba(31,35,41,.10)}
+  th{color:var(--dim);font-weight:600;font-size:clamp(10px,.86vw,12px);letter-spacing:.1em}
+  tr.hero td{background:rgba(22,199,154,.07)}
+  tr.hero td:first-child{box-shadow:inset 4px 0 0 var(--a)}
+  .pill{display:inline-block;padding:.16em .55em;border-radius:999px;font-size:.88em;font-weight:800}
+  .p-a{background:rgba(22,199,154,.16);color:var(--a)}
+  .p-b{background:rgba(125,211,252,.16);color:var(--b)}
+  .p-c{background:rgba(217,119,6,.18);color:var(--c)}
+  .bad{color:var(--warn)}
+  .good{color:var(--ok)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.4vw,22px);flex:1 1 auto;grid-auto-rows:1fr}
+  .card{border:1px solid var(--cardline);border-radius:14px;background:var(--card);
+    padding:clamp(12px,2vh,24px) clamp(14px,1.4vw,22px);display:flex;flex-direction:column;justify-content:center}
+  .card b{font-size:clamp(13px,1.3vw,19px)}
+  .card span{display:block;color:var(--dim);font-size:clamp(11px,1.02vw,15px);margin-top:.4em;line-height:1.6}
+
+
+  .card.key{border-color:rgba(22,199,154,.55);
+    background:linear-gradient(180deg,rgba(22,199,154,.12),rgba(22,199,154,.03));
+    box-shadow:0 0 0 1px rgba(22,199,154,.18),0 10px 44px rgba(22,199,154,.10)}
+  .card.key b{color:#a7f3e9}
+  .card.key span{color:#bfd4d2}
+  .card:not(.key){opacity:.72}
+  .card.key::after{content:"别人补不了";position:absolute;right:14px;top:12px;
+    font-size:11px;letter-spacing:.08em;color:var(--a);opacity:.9}
+  .card{position:relative}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    color:var(--dim);font-size:clamp(10px,.85vw,12px);border-top:1px solid var(--line);padding-top:.8em}
+  .page{letter-spacing:.2em}
+  .hint{position:fixed;right:18px;bottom:12px;color:#8A929C;font-size:11px}
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <div>
+    <div class="kicker">WHY NOT THE OTHERS</div>
+    <h1>能做自动化的<em>不止一个</em>，但我们只讲一个</h1>
+    <p class="sub">先把话说清楚：下面这些都能自动化，有的比 WorkBuddy 更强。问题是——谁来用、在哪用。</p>
+  </div>
+
+  <table>
+    <thead><tr><th>工具</th><th>它能替你干什么</th><th>要花多少</th><th>国内能不能用</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><img class="tb" src="logos/claudecode.png" alt=""><b>Claude Code</b></td>
+        <td>在终端里写代码、跑命令、自己查错，长任务最稳</td>
+        <td>$20 / 月起</td>
+        <td class="bad">要境外网络</td>
+      </tr>
+      <tr>
+        <td><img class="tb" src="logos/openai.png" alt=""><b>Codex</b></td>
+        <td>终端里写代码、跑命令，自己查错</td>
+        <td>$20 / 月起</td>
+        <td class="bad">要境外网络</td>
+      </tr>
+      <tr>
+        <td><img class="tb" src="logos/muse.png" alt=""><b>Muse</b></td>
+        <td>你不问它先开口，把今天必须办的事递过来</td>
+        <td>免费档（额度按周给）；$20 / 月起</td>
+        <td class="bad">要境外网络</td>
+      </tr>
+      <tr>
+        <td><img class="tb" src="logos/grokbot.png" alt=""><b>Grok Bot</b></td>
+        <td>盯着热搜、盯人、盯话题，风向一变就喊你</td>
+        <td>$30 / 月</td>
+        <td class="bad">要境外网络</td>
+      </tr>
+      <tr>
+        <td><img class="tb" src="logos/antigravity.png" alt=""><b>Antigravity</b></td>
+        <td>编辑器里放几个 Agent，各干一摊</td>
+        <td>免费档；付费含在 Google AI Pro（$20 / 月起）</td>
+        <td class="bad">要境外网络</td>
+      </tr>
+      <tr class="hero">
+        <td><img class="tb" src="logos/workbuddy.png" alt=""><b>WorkBuddy</b></td>
+        <td>整理文件、做表格、写文档；能接飞书、企微、钉钉；还能替你点浏览器</td>
+        <td>有免费额度；超出按积分收费</td>
+        <td class="good">能，国内账号</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>强不等于合适。给工程师选的和给办公室选的，本来就不是一个东西</span><span class="page">1 / 2 · →</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker" style="color:var(--a)">WHY WORKBUDDY</div>
+    <h1>我们讲它，<em>不是因为最强，是因为最合适</em></h1>
+    <p class="sub">五条理由，一条比一条更像"企业会关心的问题"</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><b>① 门槛：装一个软件 vs 配一套环境</b><span>办公室的人不会为了回个评论去配 Python。WorkBuddy 装上就能用，界面是中文的。</span></div>
+    <div class="card key"><b>② 位置：长在员工的电脑上</b><span>微信、视频号这些敏感后台，只能在登录过账号的本机点。境外云端的 Agent 碰不到这一层。</span></div>
+    <div class="card"><b>③ 讲法：能配"专家"</b><span>把岗位规矩、话术、格式写进去，它就按你的规矩干。这是本课的核心——不是会不会用 AI，是能不能把规矩交给它。</span></div>
+    <div class="card key"><b>④ 长在中国的办公生态里</b><span>飞书、企微、钉钉、微信都能接上。活发生在哪儿，成品就交到哪儿——境外 Agent 进不来这一层。</span></div>
+    <div class="card"><b>⑤ 管得住：账号、积分、权限</b><span>企业最怕的不是不会用，是失控。谁在用、用了多少、能不能停，这些它能管。</span></div>
+    <div class="card" style="border-color:rgba(217,119,6,.4)"><b>但也别骗自己：它的上限不如 Codex</b><span>长链条、复杂代码、大规模批处理，Claude Code / Codex 更强。选它是选"够用且用得上"，不是选天花板。</span></div>
+  </div>
+
+  <div class="foot"><span>工具没有高下，看你在哪个位置：你是要造工具，还是要把自己的活干完</span><span class="page">2 / 2 · ←</span></div>
+</section>
+
+<div class="hint">← → 翻页 · Home 回第一页</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));}
+  if(location.hash==='#2'){show(1);}
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){show(i+1);e.preventDefault();}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}
+    if(e.key==='Home'){show(0);}
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 全景 · 按工作类型分类</title>
+<style>
+  :root{
+    --bg:#F5F7F8; --ink:#1F2329; --dim:#8A929C; --line:#E6EAEE;
+    --brand:#16C79A; --brand2:#0B7A62; --card:#FFFFFF; --hot:#F97316;
+    --shadow:0 2px 6px rgba(31,35,41,.05),0 8px 24px rgba(31,35,41,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;background-image:radial-gradient(rgba(31,35,41,.06) 1px,transparent 1px);background-size:26px 26px;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .wrap{height:100%;display:flex;flex-direction:column;padding:clamp(18px,2.6vh,34px) clamp(26px,3.2vw,64px) clamp(14px,2vh,26px);gap:clamp(8px,1.4vh,18px)}
+  .kick{font-size:clamp(11px,.95vw,14px);letter-spacing:.26em;color:var(--dim)}
+  h1{margin-top:.26em;font-size:clamp(23px,2.9vw,42px);font-weight:800;line-height:1.12}
+  h1 em{font-style:normal;color:var(--brand)}
+  .sub{margin-top:.42em;color:var(--dim);font-size:clamp(11.5px,1.05vw,15.5px)}
+
+  .grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.2vh,26px) clamp(12px,1.4vw,20px);min-height:0;align-content:center}
+  .col{border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);
+    padding:clamp(14px,2vh,24px) clamp(16px,1.4vw,22px);display:flex;flex-direction:column;gap:clamp(8px,1.1vh,14px);overflow:hidden}
+  .col h3{font-size:clamp(16px,1.5vw,22px);font-weight:800;display:flex;align-items:center;gap:.4em;flex-wrap:wrap}
+  .col h3 span{font-size:clamp(9px,.8vw,11px);color:var(--dim);font-weight:600;letter-spacing:.12em}
+  .row{display:flex;align-items:center;gap:.55em;font-size:clamp(13px,1.22vw,18px);color:#3D454E;line-height:1.35}
+  .row img{width:clamp(22px,1.9vw,28px);height:clamp(22px,1.9vw,28px);border-radius:4px;object-fit:contain;flex:0 0 auto}
+  .row b{font-weight:600;color:var(--ink)}
+  .badge{font-size:clamp(9px,.78vw,11px);padding:2px 7px;border-radius:6px;background:rgba(249,115,22,.12);color:#C2410C;font-weight:700;letter-spacing:.04em}
+  .col.hero{grid-column:span 2;border-color:rgba(22,199,154,.5);box-shadow:0 0 0 1px rgba(22,199,154,.16),0 10px 30px rgba(22,199,154,.16);
+    background:linear-gradient(180deg,#E9FBF6,#FFFFFF 60%)}
+  .col.hero h3{color:var(--brand2)}
+
+  .foot{display:flex;justify-content:space-between;color:var(--dim);font-size:clamp(9.5px,.85vw,12.5px);
+    border-top:1px solid var(--line);padding-top:.65em;gap:20px}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kick">AI LANDSCAPE · 按工作类型</div>
+    <h1>别按"哪个强"记，<em>按"替你做哪段活"记</em></h1>
+    <p class="sub">七种工作类型 · <span class="badge">橙标</span> 是现在国内/海外最常用的那几款</p>
+  </header>
+
+  <div class="grid">
+    <!-- 1 -->
+    <div class="col">
+      <h3>① 问答与思考<span>ASK</span></h3>
+      <div class="row"><img src="logos/anthropic.png"><b>Claude</b> 长文推理</div>
+      <div class="row"><img src="logos/openai.png"><b>ChatGPT</b> 综合第一梯队</div>
+      <div class="row"><img src="logos/grok.png"><b>Grok</b> 实时信息 <span class="badge">海外常用</span></div>
+      <div class="row"><img src="logos/doubao.png"><b>豆包</b> 日常问答 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/deepseek.png"><b>DeepSeek</b> 中文强、便宜</div>
+      <div class="row"><img src="logos/kimi.png"><b>Kimi</b> 长文档</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="col">
+      <h3>② 写材料<span>WRITE</span></h3>
+      <div class="row"><img src="logos/doubao.png"><b>豆包</b> 写通知、改文案 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/deepseek.png"><b>DeepSeek</b> 公文与报告</div>
+      <div class="row"><img src="logos/anthropic.png"><b>Claude</b> 长稿不跑题</div>
+      <div class="row"><img src="logos/tongyi.png"><b>通义千问</b> 阿里生态</div>
+      <div class="row"><img src="logos/kimi.png"><b>Kimi</b> 读材料再写</div>
+      <div class="row"><img src="logos/notion.png"><b>Notion AI</b> 知识库写作</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="col">
+      <h3>③ 做图<span>IMAGE</span></h3>
+      <div class="row"><img src="logos/jimeng.png"><b>即梦 Seedream</b> 电商图 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/gemini.png"><b>Nano Banana Pro</b> 改图不跑偏</div>
+      <div class="row"><img src="logos/openai.png"><b>GPT Image</b> 听得最准</div>
+      <div class="row"><img src="logos/doubao.png"><b>豆包</b> 修图、去水印</div>
+      <div class="row"><img src="logos/tongyi.png"><b>通义万相</b> 中文海报</div>
+      <div class="row"><img src="logos/flux.png"><b>Flux</b> 开源可部署</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="col">
+      <h3>④ 做视频<span>VIDEO</span></h3>
+      <div class="row"><img src="logos/kling.png"><b>可灵</b> 运镜口型最稳 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/jimeng.png"><b>即梦</b> 免费额度好用</div>
+      <div class="row"><img src="logos/sora.png"><b>Sora</b> 一致性标杆</div>
+      <div class="row"><img src="logos/veo.png"><b>Veo</b> 带音轨</div>
+      <div class="row"><img src="logos/hailuo.png"><b>海螺</b> 人物自然</div>
+      <div class="row"><img src="logos/runway.png"><b>Runway</b> 剪辑一体</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="col">
+      <h3>⑤ 写代码<span>CODE</span></h3>
+      <div class="row"><img src="logos/claudecode.png"><b>Claude Code</b> 终端里自己动手 <span class="badge">海外常用</span></div>
+      <div class="row"><img src="logos/openai.png"><b>Codex</b> 非交互跑长任务 <span class="badge">海外常用</span></div>
+      <div class="row"><img src="logos/cursor.png"><b>Cursor</b> 写代码主场</div>
+      <div class="row"><img src="logos/doubao.png"><b>豆包</b> 看代码、改脚本</div>
+      <div class="row"><img src="logos/coze.png"><b>扣子</b> 搭工作流</div>
+    </div>
+
+    <!-- 6 hero -->
+    <div class="col hero">
+      <h3>⑥ 办公与自动化<span>WORKFLOW</span></h3>
+      <div class="row"><img src="logos/workbuddy.png"><b>WorkBuddy</b> 串起岗位一条线 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/doubao.png"><b>豆包工作</b> 帮你操作电脑 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/muse.png"><b>Muse</b> 自己开网页、打电话 <span class="badge">海外常用</span></div>
+      <div class="row"><img src="logos/grokbot.png"><b>Grok Bot</b> 派活就干</div>
+      <div class="row"><img src="logos/antigravity.png"><b>Antigravity</b> 谷歌的 Agent 环境 <span class="badge">海外常用</span></div>
+      <div class="row"><img src="logos/feishu.png"><b>飞书智能伙伴</b> 文档与群</div>
+      <div class="row"><img src="logos/miaoda.png"><b>妙搭</b> 一句话出应用</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="col">
+      <h3>⑦ 语音与会议<span>VOICE</span></h3>
+      <div class="row"><img src="logos/xfyun.png"><b>讯飞</b> 转写与会议 <span class="badge">国内常用</span></div>
+      <div class="row"><img src="logos/elevenlabs.png"><b>ElevenLabs</b> 配音最像人</div>
+      <div class="row"><img src="logos/hailuo.png"><b>海螺语音</b> 情绪语气</div>
+      <div class="row"><img src="logos/suno.png"><b>Suno</b> 整首歌</div>
+      <div class="row"><img src="logos/fishaudio.png"><b>Fish Audio</b> 声音克隆</div>
+      <div class="row"><img src="logos/feishu.png"><b>飞书妙记</b> 会议纪要</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>同一条里差别只在细节：谁更便宜、谁更稳、谁中文更好</span>
+    <span><b>WorkBuddy 站的位置：不是某一栏，是把这几栏串成一条能跑的线</b></span>
+  </div>
+</div>
+</body>
+</html>

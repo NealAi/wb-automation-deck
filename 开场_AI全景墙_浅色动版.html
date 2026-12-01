@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 全景 · 漂移墙</title>
+<style>
+  :root{
+    --bg:#F5F7F8; --ink:#1F2329; --dim:#8A929C; --line:#E6EAEE;
+    --brand:#16C79A; --brand2:#0FA88A; --card:#FFFFFF;
+    --shadow:0 2px 6px rgba(31,35,41,.06),0 10px 30px rgba(31,35,41,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .stage{height:100%;display:flex;flex-direction:column;padding:clamp(20px,3vh,40px) 0 clamp(16px,2.4vh,30px);gap:clamp(10px,1.6vh,22px);position:relative}
+  header{padding:0 clamp(28px,4vw,72px)}
+  .kick{font-size:clamp(11px,.95vw,14px);letter-spacing:.26em;color:var(--dim)}
+  h1{margin-top:.28em;font-size:clamp(26px,3.4vw,50px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--brand)}
+  .sub{margin-top:.5em;color:var(--dim);font-size:clamp(12px,1.15vw,17px)}
+
+  main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.4vh,18px);min-height:0}
+  .lane{overflow:hidden;position:relative;
+    mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .track{display:flex;gap:clamp(10px,1.1vw,18px);width:max-content;animation:drift linear infinite;will-change:transform}
+  .lane.rev .track{animation-direction:reverse}
+  .lane:hover .track{animation-play-state:paused}
+  @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--shift,-50%),0,0)}}
+
+  .chip{display:flex;align-items:center;gap:clamp(8px,.9vw,13px);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:clamp(8px,1.2vh,14px) clamp(12px,1.2vw,18px);box-shadow:var(--shadow);white-space:nowrap}
+  .chip img{width:clamp(24px,2.2vw,36px);height:clamp(24px,2.2vw,36px);border-radius:8px;object-fit:contain;
+    background:#fff;box-shadow:0 0 0 1px rgba(31,35,41,.06)}
+  .chip .txt{display:flex;flex-direction:column;line-height:1.2}
+  .name{font-size:clamp(12px,1.3vw,19px);font-weight:700}
+  .role{font-size:clamp(9.5px,.85vw,12px);color:var(--dim);margin-top:.18em}
+  .chip.hero{background:linear-gradient(180deg,#E9FBF6,#FFFFFF);border-color:rgba(22,199,154,.55);
+    box-shadow:0 0 0 1px rgba(22,199,154,.18),0 10px 34px rgba(22,199,154,.22)}
+  .chip.hero .name{color:var(--brand2)}
+  .chip.hero .role{color:var(--brand2)}
+
+  footer{display:flex;justify-content:space-between;padding:clamp(10px,1.6vh,18px) clamp(28px,4vw,72px) 0;
+    border-top:1px solid var(--line);margin:0 clamp(28px,4vw,72px);color:var(--dim);
+    font-size:clamp(10px,.9vw,13px)}
+  .punch b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header>
+    <div class="kick">AI LANDSCAPE · 2026</div>
+    <h1>现在的 AI，<em>已经铺满整张桌子</em></h1>
+    <p class="sub">四十多款常用工具，各自站在不同的位置——先别急着选，先看清有哪些</p>
+  </header>
+
+  <main id="main"></main>
+
+  <footer>
+    <span class="punch">工具从来不是问题，<b>把它串到你那件活上</b>才是。</span>
+    <span>空格暂停 · 鼠标悬停停下那一行</span>
+  </footer>
+</div>
+
+<script>
+const T = [
+ ["anthropic","Claude","长文与代码，执行稳"],
+ ["openai","ChatGPT","综合第一梯队"],
+ ["gemini","Gemini","便宜快，超长上下文"],
+ ["deepseek","DeepSeek","中文写作，极便宜"],
+ ["doubao","豆包","修图与语音乐于动手"],
+ ["yuanbao","腾讯元宝","微信生态"],
+ ["kimi","Kimi","长文档、强搜索"],
+ ["tongyi","通义千问","阿里生态直达"],
+ ["gemini","Nano Banana Pro","改图不跑偏"],
+ ["jimeng","即梦 Seedream","中文理解好，电商图能打"],
+ ["openai","GPT Image","指令听得最准"],
+ ["kling","可灵","国内最稳的运镜"],
+ ["tongyi","通义万相","中文海报与电商"],
+ ["flux","Flux","开源可自部署"],
+ ["sora","Sora","物理一致性标杆"],
+ ["veo","Veo","带音轨，写实强"],
+ ["hailuo","海螺","人物表演自然"],
+ ["runway","Runway","剪辑与生成一体"],
+ ["pika","Pika","轻量出片"],
+ ["claudecode","Claude Code","在终端里自己动手"],
+ ["openai","Codex","非交互跑长任务"],
+ ["muse","Muse","自己开网页、打电话"],
+ ["grokbot","Grok Bot","派活就干，实时强"],
+ ["antigravity","Antigravity","谷歌的 Agent 环境"],
+ ["cursor","Cursor","写代码的主场"],
+ ["manus","Manus","交办一件完整的事"],
+ ["coze","扣子空间","国内 Agent 编排"],
+ ["feishu","飞书智能伙伴","长在文档和群里"],
+ ["dingtalk","钉钉 AI","审批与流程里"],
+ ["wecom","企微 AI","外部联系人场景"],
+ ["notion","Notion AI","知识库问答"],
+ ["dify","Dify","自己搭工作流"],
+ ["n8n","n8n","跨系统串联"],
+ ["miaoda","妙搭","一句话生成应用"],
+ ["workbuddy","WorkBuddy","把你岗位的一条线串起来"],
+ ["perplexity","Perplexity","带出处的答案"],
+ ["metaso","秘塔","中文检索一把好手"],
+ ["notebooklm","NotebookLM","资料变播客"],
+ ["genspark","Genspark","自动跑完一份调研"],
+ ["felo","Felo","跨语言搜索"],
+ ["elevenlabs","ElevenLabs","配音最像人"],
+ ["suno","Suno","整首歌能出"],
+ ["xfyun","讯飞","转写与会议"],
+ ["hailuo","海螺语音","情绪与语气"],
+ ["fishaudio","Fish Audio","声音克隆"]
+];
+
+const main=document.getElementById('main');
+const laneCount=7, per=Math.ceil(T.length/laneCount);
+for(let r=0;r<laneCount;r++){
+  const items=T.slice(r*per,(r+1)*per);
+  if(!items.length) continue;
+  const lane=document.createElement('div');
+  lane.className='lane'+(r%2?' rev':'');
+  const track=document.createElement('div');
+  track.className='track';
+  track.innerHTML=items.map(([logo,name,role])=>
+    `<div class="chip${name==='WorkBuddy'?' hero':''}">
+       <img src="logos/${logo}.png" alt="">
+       <span class="txt"><span class="name">${name}</span><span class="role">${role}</span></span>
+     </div>`).join('');
+  lane.appendChild(track); main.appendChild(lane);
+}
+
+// 复制到足够宽，消除空档
+document.querySelectorAll('.lane').forEach(lane=>{
+  const t=lane.querySelector('.track');
+  const base=t.innerHTML, baseW=t.scrollWidth||1;
+  const k=Math.max(2,Math.ceil(lane.clientWidth/baseW)+1);
+  t.innerHTML=base.repeat(k);
+  t.style.setProperty('--shift',(-100/k)+'%');
+  t.style.animationDuration=Math.max(26,Math.round((t.scrollWidth/k)/105))+'s';
+});
+
+let paused=false;
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){paused=!paused;
+    document.querySelectorAll('.track').forEach(t=>t.style.animationPlayState=paused?'paused':'running');
+    e.preventDefault();}
+});
+</script>
+</body>
+</html>

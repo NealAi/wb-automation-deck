@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一个 AI，为什么有的能睡觉时干活</title>
+<style>
+  :root{
+    --bg:#F5F7F8;--ink:#1F2329;--dim:#8A929C;--line:#E6EAEE;
+    --a:#16C79A;--b:#3B82F6;--c:#D97706;--warn:#DC2626;
+    --card:#FFFFFF;--cardline:#E6EAEE;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;
+    padding:clamp(20px,3vh,40px) clamp(26px,3vw,64px);gap:clamp(12px,1.8vh,24px)}
+  .slide.on{display:flex}
+  .slide{justify-content:space-evenly}
+  .kicker{font-size:clamp(11px,.95vw,14px);letter-spacing:.3em;color:var(--dim)}
+  h1{margin:.3em 0 0;font-size:clamp(24px,3.1vw,46px);font-weight:800;line-height:1.1}
+  h1 em{font-style:normal;color:var(--a)}
+  .sub{color:var(--dim);margin:.5em 0 0;font-size:clamp(12px,1.15vw,17px)}
+
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.3vw,22px)}
+  .mode{border:1px solid var(--cardline);border-radius:16px;background:var(--card);
+    padding:clamp(12px,1.8vh,22px) clamp(14px,1.5vw,24px);position:relative;overflow:hidden}
+  .mode::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+  .mode.a::before{background:var(--a)} .mode.b::before{background:var(--b)} .mode.c::before{background:var(--c)}
+  .mode h3{margin:0;font-size:clamp(15px,1.5vw,23px)}
+  .mode .tag{font-size:clamp(10px,.85vw,12px);color:var(--dim);letter-spacing:.14em;margin-top:.35em}
+  .mode p{margin:.7em 0 0;color:var(--dim);font-size:clamp(11px,1.02vw,14px);line-height:1.6}
+  .mode .verdict{margin-top:.7em;font-size:clamp(11px,1.02vw,14px);font-weight:700}
+  .a .verdict{color:var(--a)} .b .verdict{color:var(--b)} .c .verdict{color:var(--c)}
+
+  table{width:100%;border-collapse:collapse;font-size:clamp(12px,1.14vw,17px)}
+  th,td{padding:clamp(14px,2.6vh,30px) clamp(6px,.7vw,12px);text-align:left;
+    border-bottom:1px solid var(--line);vertical-align:middle}
+  td .tb{width:24px;height:24px;border-radius:6px;background:transparent;object-fit:contain;padding:0;margin-right:8px;vertical-align:-5px;box-shadow:0 0 0 1px rgba(31,35,41,.10)}
+  th{color:var(--dim);font-weight:600;font-size:clamp(10px,.86vw,12px);letter-spacing:.1em}
+  td.who{color:var(--ink)}
+  .pill{display:inline-block;padding:.18em .55em;border-radius:999px;font-weight:800;font-size:.9em}
+  .pill.a{background:rgba(22,199,154,.16);color:var(--a)}
+  .pill.b{background:rgba(125,211,252,.16);color:var(--b)}
+  .pill.c{background:rgba(217,119,6,.18);color:var(--c)}
+  .pill.mix{background:#E6EAEE;color:var(--ink)}
+  tr.hot td{background:rgba(217,119,6,.06)}
+  .no{color:var(--warn);font-weight:700}
+
+  .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;
+    color:var(--dim);font-size:clamp(10px,.85vw,12px);border-top:1px solid var(--line);padding-top:.8em}
+  .page{letter-spacing:.2em}
+
+  /* 第二页 */
+  .reasons{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.3vw,22px);flex:1 1 auto;grid-auto-rows:1fr;align-content:stretch}
+  .reason{border:1px solid var(--cardline);border-radius:14px;background:var(--card);
+    padding:clamp(14px,2.4vh,28px) clamp(14px,1.5vw,24px)}
+  .reason{display:flex;flex-direction:column;justify-content:center}
+  .reason b{font-size:clamp(13px,1.32vw,19px)}
+  .reason span{display:block;color:var(--dim);font-size:clamp(11px,1.05vw,15px);margin-top:.35em;line-height:1.55}
+  .danger{border:1px solid rgba(220,38,38,.45);background:rgba(220,38,38,.08);
+    border-radius:14px;padding:clamp(10px,1.5vh,18px) clamp(14px,1.4vw,22px)}
+  .danger b{color:var(--warn)}
+  .danger p{margin:.4em 0 0;color:#f0d9d9;font-size:clamp(11px,1.05vw,15px);line-height:1.65}
+  .rules{display:flex;gap:clamp(6px,.8vw,14px);flex-wrap:wrap;margin-top:.2em}
+  .rule{border:1px dashed var(--line);border-radius:10px;padding:.35em .8em;
+    font-size:clamp(10px,.95vw,13px);color:var(--ink)}
+  .hint{position:fixed;right:18px;bottom:12px;color:#8A929C;font-size:11px;letter-spacing:.05em}
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <div>
+    <div class="kicker">AUTOMATION · 打通方式</div>
+    <h1>同样是 AI，<em>为什么有的能睡觉时干活，有的必须你坐着</em></h1>
+    <p class="sub">差别不在模型，在中间这一段怎么接上——只有三种接法</p>
+  </div>
+
+  <div class="modes">
+    <div class="mode a">
+      <h3>A · 接口</h3><div class="tag">API / 云端直连</div>
+      <p>对方开放了接口，程序直接对接。飞书文档、多维表格、店铺数据都走这条。</p>
+      <div class="verdict">✅ 关机也照跑，最稳</div>
+    </div>
+    <div class="mode b">
+      <h3>B · 网页后台</h3><div class="tag">浏览器 + 登录态</div>
+      <p>没接口，但有网页后台。带着你登录的状态去操作页面。小红书、抖音创作中心属于这档。</p>
+      <div class="verdict">△ 登录态会掉，得有人补</div>
+    </div>
+    <div class="mode c">
+      <h3>C · 操控本机电脑</h3><div class="tag">点鼠标 / 敲键盘</div>
+      <p>连网页后台都不给用，只能像人一样在这台电脑上点。机器可以一直开着，ToDesk／向日葵远程接管。微信、视频号私信属于这档。</p>
+      <div class="verdict">△ 可 24h 挂着跑，远程桌面接管；掉线要人补</div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>案例</th><th>前端 · 活从哪来</th><th>中端 · 谁干</th><th>后端 · 成品到哪</th><th>打通</th><th>无人值守</th></tr></thead>
+    <tbody>
+      <tr><td><img class="tb" src="logos/feishu.png" alt=""><b>知识库问答</b></td><td>飞书里的制度文件</td><td>云端模型</td><td>飞书会话里回</td><td><span class="pill a">A</span></td><td>✅</td></tr>
+      <tr><td><img class="tb" src="logos/wechat.png" alt=""><b>公众号写作</b></td><td>选题、素材</td><td>云端模型</td><td>公众号后台草稿</td><td><span class="pill b">B</span></td><td>△ 发布要人点</td></tr>
+      <tr><td><img class="tb" src="logos/xiaohongshu.png" alt=""><b>小红书图文</b></td><td>素材、卖点</td><td>云端 + 生图</td><td>创作中心发布</td><td><span class="pill b">B</span><span class="pill c">C</span></td><td>△</td></tr>
+      <tr><td><img class="tb" src="logos/jimeng.png" alt=""><b>短视频</b></td><td>脚本、素材</td><td>云端 + 本机剪辑软件</td><td>本地成片</td><td><span class="pill c">C</span></td><td>△</td></tr>
+      <tr><td><img class="tb" src="logos/tiktok.png" alt=""><b>TikTok 日报</b></td><td>店铺后台数据</td><td>云端模型</td><td>飞书群</td><td><span class="pill a">A</span><span class="pill b">B</span></td><td>✅</td></tr>
+      <tr class="hot"><td><img class="tb" src="logos/channels.png" alt=""><b>评论 / 私信回复</b></td><td>视频号、小红书评论</td><td><b>本机浏览器登录态</b></td><td>平台里回复</td><td><span class="pill c">C</span></td><td>△ 挂着跑，掉线补</td></tr>
+      <tr><td><img class="tb" src="logos/workbuddy.png" alt=""><b>会议纪要</b></td><td>inbox 里的速记稿</td><td>云端模型</td><td>out/ + 飞书群</td><td><span class="pill a">A</span></td><td>✅</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>越往下越像人，也越容易出事</span><span class="page">1 / 2 · →</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker" style="color:var(--warn)">RISK · 为什么微信不能快</div>
+    <h1>微信不是不让自动，<em style="color:var(--warn)">是不许你快</em></h1>
+    <p class="sub">平台风控看的不是你是谁，是你的行为像不像人</p>
+  </div>
+
+  <div class="reasons">
+    <div class="reason"><b>① 节奏太齐</b><span>每次点击都隔 800 毫秒，分毫不差。人的手不会这么准。</span></div>
+    <div class="reason"><b>② 没有轨迹</b><span>鼠标直接出现在目标上，中间没有移动过程。触屏则是瞬移。</span></div>
+    <div class="reason"><b>③ 速度太快</b><span>三分钟回五十条。正常运营者做不到这个量。</span></div>
+    <div class="reason"><b>④ 不看就点</b><span>打开页面立刻操作，没有阅读停留。人不会这样。</span></div>
+    <div class="reason"><b>⑤ 请求密集</b><span>同一接口短时间高频调用，风控模型一眼判定为脚本。</span></div>
+    <div class="reason"><b>⑥ 设备与 IP 陌生</b><span>机房 IP、云手机、新设备登录，本身就加分。</span></div>
+  </div>
+
+  <div class="danger">
+    <b>后果：轻则发不出去，重则封号</b>
+    <p>评论不显示、私信发不出去——你以为发出去了，别人看不到。再往上是限流、封号；视频号、公众号、微信号互相关联，一封一串。<b>像 Codex 那种一口气几十次工具调用、满速跑完的重操作，放进微信就是标准的"机器人特征"。</b></p>
+  </div>
+
+  <div class="rules">
+    <span class="rule">每轮限量，十几条不是几十条</span>
+    <span class="rule">间隔随机化，像人看完再回</span>
+    <span class="rule">投诉、退款、合作永远留给人</span>
+    <span class="rule">手机上能随时叫停</span>
+    <span class="rule">出问题先停，不重试硬刚</span>
+  </div>
+
+  <div class="foot"><span>所以企业里做微信自动化，通常做成"半自动"——不是做不到，是不敢</span><span class="page">2 / 2 · ←</span></div>
+</section>
+
+<div class="hint">← → 翻页 · Home 回第一页</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));}
+  if(location.hash==='#2'){show(1);}
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){show(i+1);e.preventDefault();}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}
+    if(e.key==='Home'){show(0);}
+  });
+</script>
+</body>
+</html>

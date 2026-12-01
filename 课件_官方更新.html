@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>这一个月，官方自己在往哪走</title>
+<style>
+  :root{--bg:#F5F7F8;--ink:#1F2329;--dim:#8A929C;--line:#E6EAEE;
+    --a:#16C79A;--card:#FFFFFF;--cardline:#E6EAEE}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .wrap{height:100%;display:flex;flex-direction:column;justify-content:space-between;
+    padding:clamp(16px,2.4vh,32px) clamp(26px,3vw,60px);gap:clamp(10px,1.6vh,20px)}
+  .kicker{font-size:clamp(11px,.95vw,14px);letter-spacing:.3em;color:var(--dim)}
+  h1{margin:.3em 0 0;font-size:clamp(23px,2.9vw,42px);font-weight:800;line-height:1.12}
+  h1 em{font-style:normal;color:var(--a)}
+  .sub{color:var(--dim);margin:.45em 0 0;font-size:clamp(11px,1.1vw,16px)}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+    gap:clamp(10px,1.5vw,24px);flex:1 1 auto;min-height:0}
+  .c{border:1px solid var(--cardline);border-radius:16px;overflow:hidden;background:var(--card);
+    display:flex;flex-direction:column}
+  .c img{width:100%;flex:1 1 auto;object-fit:cover;display:block;min-height:0}
+  .cap{padding:clamp(8px,1.2vh,14px) clamp(12px,1.2vw,18px);display:flex;gap:.7em;align-items:baseline}
+  .date{font-size:clamp(9px,.8vw,11px);letter-spacing:.14em;color:var(--a);white-space:nowrap}
+  .txt{font-size:clamp(10.5px,1vw,14px);line-height:1.5}
+  .txt b{color:#1F2329}
+
+  .foot{display:flex;justify-content:space-between;color:var(--dim);
+    font-size:clamp(9.5px,.82vw,12px);border-top:1px solid var(--line);padding-top:.7em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">OFFICIAL · 11 月他们自己发了什么</div>
+    <h1>这一个月，官方在往<em>三个方向</em>补：能动手、能定时、能带走</h1>
+    <p class="sub">看官方自己押哪儿，比看我说更准</p>
+  </header>
+
+  <div class="grid">
+    <div class="c">
+      <img src="imgs/cover_control.jpg" alt="Computer Use">
+      <div class="cap"><span class="date">11-20</span><span class="txt"><b>电脑操控能力上线</b>：你说一句，它来点——我们讲的第三档，成了产品功能</span></div>
+    </div>
+    <div class="c">
+      <img src="imgs/cover_migrate.jpg" alt="跨设备迁移">
+      <div class="cap"><span class="date">11-17</span><span class="txt"><b>跨设备数据迁移</b>：对话、产物、<b>定时任务</b>都能带走——说明"到点自己跑"是标准配置</span></div>
+    </div>
+    <div class="c">
+      <img src="imgs/cover_hy4.jpg" alt="混元 Hy4 flash">
+      <div class="cap"><span class="date">11-16</span><span class="txt"><b>首发接入混元 Hy4 flash</b>：又快又省——对应我们说的"日常用免费档就够"</span></div>
+    </div>
+    <div class="c">
+      <img src="imgs/cover_nature.jpg" alt="Nature">
+      <div class="cap"><span class="date">11-27</span><span class="txt"><b>登上《Nature》主刊</b>：科研平台做成 Buddy 应用上架——它已经不只给办公室用了</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>封面图来自腾讯 WorkBuddy 官方公众号原文</span><span>四张封面均为官方发布图</span></div>
+</div>
+</body>
+</html>

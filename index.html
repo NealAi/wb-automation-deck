@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkBuddy AI 自动化 · 总课件</title>
+<style>
+  :root{--bg:#F5F7F8;--ink:#1F2329;--dim:#8A929C;--line:#E6EAEE;
+    --a:#16C79A;--a2:#0B7A62;--warn:#D97706;--hot:#DC2626;
+    --card:#FFFFFF;--cardline:#E6EAEE;
+    --shadow:0 2px 6px rgba(31,35,41,.05),0 8px 24px rgba(31,35,41,.04);--side:clamp(220px,11.5vw,290px)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+
+  .side{position:fixed;left:0;top:0;bottom:0;width:var(--side);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;padding:18px 12px;gap:3px;overflow:auto;z-index:10;
+    background:linear-gradient(180deg,rgba(22,199,154,.07),transparent 240px);background-color:#FBFCFC}
+  .brandbox{display:flex;align-items:center;gap:9px;padding:2px 8px 14px}
+  .brandbox img{width:26px;height:26px;border-radius:7px}
+  .brandbox div{font-size:clamp(12.5px,min(.9vw,1.25vh),15px);white-space:nowrap;font-weight:800;line-height:1.25}
+  .brandbox div span{display:block;font-size:9.5px;font-weight:600;color:var(--dim);letter-spacing:.14em}
+  .side button{all:unset;cursor:pointer;padding:7px 9px;border-radius:9px;font-size:clamp(12.5px,min(.92vw,1.28vh),15.5px);
+    color:#5B6470;display:flex;gap:8px;line-height:1.3}
+  .side button:hover{background:rgba(31,35,41,.05)}
+  .side button.on{background:rgba(22,199,154,.14);color:var(--a2);font-weight:600}
+  .side button i{font-style:normal;color:#B4BCC6;font-size:10px;min-width:16px;padding-top:2px}
+  .side button.on i{color:var(--a)}
+  .side .msub{padding-left:30px;font-size:clamp(11.5px,min(.88vw,1.22vh),14.5px);color:#6B7480}
+  .side .sep{height:1px;background:var(--line);margin:6px 4px}
+  .side .foot{margin-top:auto;padding:8px;font-size:10px;color:#A7B0BA;line-height:1.6}
+
+  .stage{position:absolute;left:var(--side);right:0;top:0;bottom:0;transition:left .28s cubic-bezier(.2,.7,.3,1)}
+  .side{transition:transform .28s cubic-bezier(.2,.7,.3,1)}
+  body.nav-collapsed .side{transform:translateX(-100%)}
+  body.nav-collapsed .stage{left:0}
+  #navToggle{position:fixed;left:14px;top:12px;z-index:30;transition:opacity .2s;display:flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;cursor:pointer;
+    font-size:11.5px;color:#5B6470;box-shadow:0 2px 8px rgba(31,35,41,.08)}
+  #navToggle:hover{border-color:rgba(22,199,154,.5);color:var(--a2)}
+  body:not(.nav-collapsed) #navToggle{display:none}
+  body.nav-collapsed #navToggle{left:14px;opacity:1}
+  .side .collapse{margin-left:auto;cursor:pointer;color:#A7B0BA;font-size:13px;padding:2px 6px;border-radius:6px}
+  .side .collapse:hover{background:rgba(31,35,41,.06);color:#5B6470}
+  .pane{display:none;width:100%;height:100%;position:relative}
+  .pane.on{display:block}
+  iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+
+  .native{height:100%;display:flex;flex-direction:column;justify-content:center;
+    padding:clamp(24px,3.6vh,46px) clamp(28px,4vw,68px);gap:clamp(10px,1.7vh,20px);position:relative;overflow:auto}
+  .native::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(31,35,41,.06) 1px,transparent 1px);background-size:26px 26px}
+  .native>*{position:relative;z-index:1}
+  .kick{font-size:11px;letter-spacing:.28em;color:var(--dim)}
+  h1{font-size:clamp(23px,min(2.9vw,4.4vh),56px);font-weight:800;line-height:1.14}
+  h1 em{font-style:normal;color:var(--a)}
+  h2{font-size:clamp(18px,min(2vw,3vh),38px);font-weight:800;line-height:1.2}
+  h2 em{font-style:normal;color:var(--a)}
+  .lead{color:#4A5560;font-size:clamp(11.5px,min(1.15vw,1.75vh),22px);line-height:1.7;max-width:72ch}
+  .lead b{color:var(--ink)}
+
+  .native.lg .box .t{font-size:clamp(15px,1.35vw,21px)}
+  .native.lg .box .d{font-size:clamp(13px,1.2vw,17px);line-height:1.6}
+  .native.lg .box .n{font-size:11px}
+  .native.lg .lead{font-size:clamp(13px,1.3vw,19px)}
+  .native.lg h1{font-size:clamp(24px,2.6vw,38px)}
+  .native table{width:100%;border-collapse:collapse;font-size:clamp(13px,min(1.2vw,1.8vh),24px)}
+  .native th,.native td{text-align:left;padding:clamp(8px,1.3vh,14px) 12px;border-bottom:1px solid var(--line)}
+  .native th{color:var(--dim);font-size:clamp(11px,.95vw,14px);letter-spacing:.06em;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,1.1vw,16px)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(9px,1.1vw,16px)}
+  .box{border:1px solid var(--cardline);border-radius:13px;background:var(--card);
+    padding:12px 15px;box-shadow:var(--shadow)}
+  .box .n{font-size:9.5px;letter-spacing:.14em;color:var(--a2);font-weight:700}
+  .box .t{font-size:clamp(13px,min(1.15vw,1.75vh),24px);font-weight:700;margin:.26em 0 .26em}
+  .box .d{font-size:clamp(11.5px,min(1.02vw,1.55vh),20px);color:#5B6470;line-height:1.55}
+  .box .d b{color:var(--ink)}
+  .box.warn{border-color:rgba(217,119,6,.4);background:rgba(217,119,6,.06)}
+  .box.warn .n{color:var(--warn)}
+  .box.hot{border-color:rgba(220,38,38,.45);background:rgba(220,38,38,.07)}
+  .box.hot .n{color:var(--hot)}
+  .box.hot .t{color:var(--hot)}
+
+  .flow{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr;gap:9px;align-items:stretch}
+  .arrow{display:flex;align-items:center;justify-content:center;color:#C3CAD2;font-size:19px}
+  .tagline{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .chip{font-size:11px;padding:3px 9px;border-radius:999px;background:#EEF2F5;color:#4A5560}
+  .chip.a{background:rgba(22,199,154,.14);color:var(--a2)}
+
+  .diag{--np:clamp(13px,2vh,22px);display:grid;grid-template-columns:1fr 46px 1.05fr 46px 1fr;gap:clamp(10px,1.6vw,26px);align-items:center}
+  .side-col{display:flex;flex-direction:column;gap:10px}
+  .col-ttl{font-size:10.5px;letter-spacing:.16em;color:#8A929C;font-weight:700;margin-bottom:2px}
+  .side-col.right .col-ttl{text-align:right}
+  .node{border:1px solid var(--cardline);background:#fff;border-radius:10px;padding:var(--np,12px) 14px;
+    font-size:clamp(10.5px,.95vw,13.5px);box-shadow:var(--shadow)}
+  .arw{display:flex;align-items:center;justify-content:center;color:#C3CAD2;font-size:clamp(18px,1.9vw,28px)}
+  .mid{display:flex;justify-content:center}
+  .core{border:2px solid rgba(22,199,154,.5);background:linear-gradient(180deg,#E9FBF6,#fff);
+    border-radius:50%;width:clamp(190px,21vw,320px);height:clamp(190px,21vw,320px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    box-shadow:0 0 0 8px rgba(22,199,154,.08),0 12px 34px rgba(22,199,154,.18)}
+  .core-t{font-size:clamp(16px,1.85vw,28px);font-weight:800;color:var(--a2)}
+  .core-d{font-size:clamp(10px,.95vw,14px);color:#5B6470}
+  .lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .lanes>div{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;font-size:clamp(10px,.9vw,12.5px)}
+  .lanes b{font-size:clamp(11px,1vw,14px)}
+  .lane-a{background:rgba(22,199,154,.12);color:#0B7A62}
+  .lane-b{background:rgba(59,130,246,.10);color:#1D4ED8}
+  .lane-c{background:rgba(217,119,6,.12);color:#B45309}
+  .posters6{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px;height:100%;min-height:0}
+  .posters6 img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:10px;box-shadow:0 6px 20px rgba(31,35,41,.14)}
+  .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .vids figure{margin:0}
+  .vids figcaption{font-size:11.5px;color:#5B6470;margin-bottom:6px;font-weight:600}
+  .vids video{width:100%;height:56vh;object-fit:contain;border-radius:12px;background:#0E1116;box-shadow:var(--shadow)}
+  .imgpage{height:100%;display:flex;align-items:center;justify-content:center;
+    padding:clamp(16px,2.4vh,28px) clamp(20px,2.6vw,44px)}
+  .imgpage img{max-height:100%;max-width:100%;width:auto;height:auto;border-radius:14px;
+    box-shadow:0 12px 34px rgba(31,35,41,.20)}
+  .case{display:grid;grid-template-columns:1.3fr .85fr;gap:clamp(16px,2.2vw,34px);height:100%;min-height:0;align-items:center}
+  .case .vid{display:flex;justify-content:center;align-items:center;height:100%;min-height:0;overflow:hidden}
+  .pipe{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px}
+  .pipe .step{border:1px solid var(--cardline);background:#fff;border-radius:12px;padding:12px 14px;
+    box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start}
+  .pipe .step .t{font-size:clamp(13px,min(1.05vw,1.6vh),19px);font-weight:700}
+  .pipe .step .d{font-size:clamp(11.5px,min(.95vw,1.45vh),17px);color:#5B6470;line-height:1.5;margin-top:2px}
+  .pipe .time{font-size:clamp(11px,min(.9vw,1.35vh),16px);font-weight:800;color:var(--a2);letter-spacing:.06em;min-width:52px;padding-top:2px}
+  .pipe .ar{display:flex;justify-content:center;color:#C3CAD2;font-size:16px;line-height:1}
+  .pipe .note{font-size:11px;color:#98A1AC;text-align:center;margin-top:2px}
+  .case video{height:calc(100vh - 210px);width:auto;max-width:100%;border-radius:14px;background:#0E1116;
+    box-shadow:0 12px 34px rgba(31,35,41,.18)}
+  .case .txt{display:flex;flex-direction:column;gap:clamp(8px,1.2vh,14px)}
+  .poster{max-height:64vh;max-width:100%;height:auto;border-radius:14px;box-shadow:0 10px 34px rgba(31,35,41,.18)}
+  .rowflex{display:flex;gap:26px;align-items:center;height:100%}
+  .rowflex .txt{flex:1 1 auto;display:flex;flex-direction:column;gap:12px}
+  .rowflex .img{flex:0 0 56%;display:flex;justify-content:center;align-items:center}
+
+
+  /* 封面动效 */
+  .cover-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .cover-bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.85;
+    animation:float 14s ease-in-out infinite}
+  .cover-bg .b1{width:46vw;height:46vw;left:-10vw;top:-14vw;
+    background:radial-gradient(circle at 30% 30%,rgba(22,199,154,.38),rgba(22,199,154,0) 70%)}
+  .cover-bg .b2{width:40vw;height:40vw;right:-8vw;bottom:-16vw;animation-delay:-6s;
+    background:radial-gradient(circle at 60% 40%,rgba(59,130,246,.18),rgba(59,130,246,0) 70%)}
+  .cover-bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(22,199,154,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(22,199,154,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 78%)}
+  .cover-bg .glow{position:absolute;width:52vw;height:52vw;border-radius:50%;
+    left:calc(var(--mx,50%) - 26vw);top:calc(var(--my,50%) - 26vw);
+    background:radial-gradient(circle,rgba(22,199,154,.16),rgba(22,199,154,0) 65%);
+    transition:left .25s ease-out,top .25s ease-out}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2vw,2vh,0) scale(1.06)}}
+
+  .cover img.logo{animation:breathe 6s ease-in-out infinite;filter:drop-shadow(0 14px 26px rgba(22,199,154,.22)) drop-shadow(0 4px 10px rgba(31,35,41,.10))}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.03)}}
+
+  .cover em.grad{background:linear-gradient(100deg,#16C79A 0%,#0FA88A 30%,#22D3AE 55%,#16C79A 80%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:flow 7s linear infinite}
+  @keyframes flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  .cover h1{opacity:0;transform:translateY(14px);animation:rise .7s .05s cubic-bezier(.2,.7,.3,1) forwards}
+  .cover .lead{opacity:0;transform:translateY(14px);animation:rise .7s .18s cubic-bezier(.2,.7,.3,1) forwards}
+  .cover .rule{opacity:0;animation:fade .6s .35s forwards}
+  .cover .who{opacity:0;transform:translateY(10px);animation:rise .7s .45s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @keyframes fade{to{opacity:1}}
+  .bar{position:fixed;right:14px;bottom:10px;display:flex;gap:8px;align-items:center;
+    font-size:11px;color:#98A1AC;z-index:20}
+  .bar button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:4px 9px;
+    color:#5B6470;background:#fff;font-size:11px}
+  .bar button:hover{border-color:rgba(22,199,154,.5)}
+</style>
+</head>
+<body>
+
+<nav class="side">
+  <div class="brandbox" style="display:flex;align-items:center;gap:9px">
+    <img src="logos/workbuddy_icon.png" alt="">
+    <div style="flex:1 1 auto">WorkBuddy 自动化<span>AI AUTOMATION</span></div>
+    <span class="collapse" id="navCollapse" title="收起目录（B）">‹</span>
+  </div>
+  <button data-i="0" class="on"><i>00</i>封面</button>
+  <button data-i="0b"><i>01</i>讲师介绍</button>
+  <button data-i="1o"><i>01b</i>课程大纲（一页）</button>
+  <button data-i="1"><i>02</i>AI 走到哪一步</button>
+  <button data-i="2"><i>03</i>AI 全景（按工作类型）</button>
+  <button data-i="2b"><i>04</i>六个 Agent 谁替你干活</button>
+  <div class="sep"></div>
+  <button data-i="3"><i>05</i>自动化的底层逻辑</button>
+  <button data-i="3b"><i>06</i>一张图：前中后端</button>
+  <div class="sep"></div>
+  <button data-i="4"><i>07</i>为什么是 WorkBuddy</button>
+  
+  <button data-i="m0"><i>08</i>模型与积分 · 开篇</button>
+  <button data-i="m1" class="msub"><i></i>三个数</button>
+  <button data-i="m2" class="msub"><i></i>六大家族</button>
+  <button data-i="m3" class="msub"><i></i>三句话选择法</button>
+  <button data-i="m4" class="msub"><i></i>主推与理由</button>
+  <button data-i="m5" class="msub"><i></i>积分折算成钱</button>
+  <button data-i="m6" class="msub"><i></i>省积分的五个做法</button>
+  <button data-i="m7" class="msub"><i></i>速查卡</button>
+  <div class="sep"></div>
+  <button data-i="6"><i>10</i>案例：视频号</button>
+  <button data-i="7"><i>11</i>案例：抖音</button>
+  <button data-i="7b"><i>11b</i>案例：公众号</button>
+  <button data-i="8"><i>12</i>案例：小红书（慎）</button>
+  <button data-i="9"><i>13</i>案例：云端接入（有接口）</button>
+  <div class="sep"></div>
+  <button data-i="10"><i>15</i>你的活：揪出来、串起来</button>
+  <button data-i="11"><i>16</i>现场演示脚本</button>
+  <button data-i="12"><i>17</i>实操：你来配一个</button>
+  <button data-i="13"><i>18</i>附：官方动态</button>
+  <button data-i="14"><i>19</i>附：版本与采购</button>
+  <div class="foot">内嵌页：→ ← 在本节内翻页<br>切章节点侧栏或右下按钮<br>B 收起目录</div>
+</nav>
+
+<button id="navToggle" title="展开/收起目录（B）">☰ 目录</button>
+
+<main class="stage">
+
+<section class="pane on" data-k="0">
+  <div class="cover-bg"><i class="grid"></i><i class="blob b1"></i><i class="blob b2"></i><i class="glow" id="coverGlow"></i></div>
+  <div class="native cover" style="justify-content:center;gap:0;align-items:center;text-align:center">
+    <img class="logo" src="logos/workbuddy_icon.png" alt="" style="width:min(9vw,13vh,150px);height:auto;margin-bottom:clamp(18px,2.6vh,34px)">
+    <h1 style="font-size:clamp(40px,min(6vw,9.2vh),132px);line-height:1.06;letter-spacing:-.02em">WorkBuddy <em class="grad">AI 自动化</em></h1>
+    <p class="lead" style="font-size:clamp(15px,min(1.8vw,2.8vh),34px);margin-top:18px;color:#3C4550">让 AI 把一件活，<b>从头干到尾</b>。</p>
+    <div class="rule" style="width:72px;height:5px;background:var(--a);border-radius:4px;margin:34px 0 26px"></div>
+    <div class="who" style="align-self:stretch;display:flex;justify-content:flex-end;align-items:baseline;gap:14px;padding-right:clamp(10px,5vw,120px)">
+      <span style="font-size:11px;letter-spacing:.24em;color:var(--dim)">讲师</span>
+      <span style="font-size:clamp(17px,1.9vw,26px);font-weight:800">魏飞龙</span>
+      <span style="font-size:clamp(13px,1.3vw,17px);color:var(--dim);letter-spacing:.06em">Neal</span>
+    </div>
+  </div>
+</section>
+
+
+<section class="pane" data-k="0b">
+  <div class="imgpage"><img src="imgs/讲师介绍.jpg" ></div>
+</section>
+<section class="pane" data-k="1o">
+  <div class="imgpage"><img src="周五课程大纲-图.jpg" ></div>
+</section>
+
+<section class="pane" data-k="1"><iframe src="开场_AI全景墙_浅色动版.html"></iframe></section>
+<section class="pane" data-k="2"><iframe src="开场_AI全景墙_分类静态.html"></iframe></section>
+
+<section class="pane" data-k="2b">
+  <div class="imgpage"><img src="imgs/六Agent.jpg" ></div>
+</section>
+
+<section class="pane" data-k="3"><iframe src="课件_前后端拆解.html"></iframe></section>
+
+<section class="pane" data-k="3b">
+  <div class="imgpage"><img src="imgs/打通自动化.jpg" ></div>
+</section>
+<section class="pane" data-k="4"><iframe src="课件_为什么是WorkBuddy.html"></iframe></section>
+
+<section class="pane" data-k="m0">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">08 · 模型怎么选 · 积分多少钱</div>
+        <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">模型不是越多越好，<em>是越对越省钱</em></h2>
+        
+<p class="lead" style="font-size:14px">WorkBuddy 里能选 62 个模型。同一句话，最贵的和最便宜差 <b>20 倍</b>价钱。这一节只解决两件事：<b>怎么挑</b>，和<b>挑错了要花多少钱</b>。</p>
+<div class="grid3" style="gap:10px">
+  <div class="box" style="text-align:center"><div style="font-size:34px;font-weight:800;color:var(--a2)">62</div><div class="d">个模型可选</div></div>
+  <div class="box" style="text-align:center"><div style="font-size:34px;font-weight:800;color:var(--a2)">20×</div><div class="d">最贵与最便宜</div></div>
+  <div class="box" style="text-align:center"><div style="font-size:34px;font-weight:800;color:var(--a2)">6</div><div class="d">个家族就够记</div></div>
+</div>
+<div class="box"><div class="n">先记住一句</div><div class="t">换轻量模型，比省字数有效得多</div></div>
+      </div>
+      <div class="vid"><img src="imgs/model/02.jpg" style="max-height:78vh;max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(31,35,41,.18)"></div>
+    </div>
+  </div>
+</section>
+<section class="pane" data-k="m1">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">08-1 · 三个数</div>
+        <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">看懂这三个数，<em>你就不需要背型号</em></h2>
+        
+<div class="box"><div class="n">① 积分倍率</div><div class="t">花多少钱</div><div class="d">从 ×0.00 到 ×1.62，同一件事差 20 倍</div></div>
+<div class="box"><div class="n">② 上下文长度</div><div class="t">能一次读多长</div><div class="d">从 31k 到 1M（约 150 万汉字）</div></div>
+<div class="box"><div class="n">③ 会不会看图、调工具</div><div class="t">能干哪类活</div><div class="d">能不能处理截图、能不能连着调工具干活</div></div>
+<div class="box warn"><div class="n">顺序别搞反</div><div class="t">先看钱够不够，再看读不读得下</div><div class="d">三个数里，钱永远排第一</div></div>
+      </div>
+      <div class="vid"><img src="imgs/model/03.jpg" style="max-height:78vh;max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(31,35,41,.18)"></div>
+    </div>
+  </div>
+</section>
+<section class="pane" data-k="m2">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">08-2 · 六大家族</div>
+        <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">认家族，<em>不认型号</em></h2>
+        
+<table>
+  <tr><th>家族</th><th>倍率</th><th>一句话</th></tr>
+  <tr><td>混元 Hy4</td><td class="x" style="color:var(--a2);font-weight:700">0.00–0.29</td><td>腾讯自家，flash 免费</td></tr>
+  <tr style="background:rgba(22,199,154,.07)"><td><b>DeepSeek</b></td><td style="color:var(--a2);font-weight:700">0.11–0.51</td><td>中文强、便宜</td></tr>
+  <tr style="background:rgba(22,199,154,.07)"><td><b>GLM 智谱</b></td><td style="color:var(--a2);font-weight:700">0.08–0.79</td><td>工具调用最稳</td></tr>
+  <tr><td>Kimi</td><td style="color:var(--a2);font-weight:700">0.45–1.62</td><td>最能干，也最贵</td></tr>
+  <tr><td>MiniMax</td><td style="color:var(--a2);font-weight:700">0.08–0.26</td><td>快，办公够用</td></tr>
+  <tr><td>阶跃 / 小米</td><td style="color:var(--a2);font-weight:700">0.08–0.33</td><td>便宜备选</td></tr>
+</table>
+<p class="lead" style="font-size:12.5px">选到家族就够了——具体型号交给 Auto 和你自己的实测。</p>
+      </div>
+      <div class="vid"><img src="imgs/model/01.jpg" style="max-height:78vh;max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(31,35,41,.18)"></div>
+    </div>
+  </div>
+</section>
+<section class="pane" data-k="m3">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">08-3 · 三句话选择法</div>
+        <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">三句话，<em>够你用一年</em></h2>
+        
+<div class="box"><div class="n">日常写东西</div><div class="t">挑带 Flash 的（0.08–0.17）</div><div class="d">写通知、改文案、做纪要够用。别一上来用最贵的</div></div>
+<div class="box"><div class="n">长文 / 整批文件</div><div class="t">认 1M 上下文</div><div class="d">DeepSeek V4 / GLM-5.2 / Kimi K3.1</div></div>
+<div class="box"><div class="n">实在要最强</div><div class="t">Kimi-K3（×1.62）</div><div class="d">留给你输不起的那件事；一轮下来积分掉得肉眼可见</div></div>
+<div class="box warn"><div class="n">拿不准</div><div class="t">用 Auto</div><div class="d">系统按任务难度自己挑；新手前两周用它最省心</div></div>
+      </div>
+      <div class="vid"><img src="imgs/model/04.jpg" style="max-height:78vh;max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(31,35,41,.18)"></div>
+    </div>
+  </div>
+</section>
+<section class="pane" data-k="m4">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">08-4 · 主推与理由</div>
+        <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">主推 <em>DeepSeek</em> 和 <em>智谱 GLM</em></h2>
+        
+<div class="box"><div class="n">中文顺</div><div class="t">写通知、写公文、写纪要</div><div class="d">不用来回改——这一点对国内办公最要紧</div></div>
+<div class="box"><div class="n">工具调用稳</div><div class="t">连着调十几个也不乱</div><div class="d">这是"会聊天"和"能干活"的分水岭</div></div>
+<div class="box"><div class="n">便宜</div><div class="t">倍率都在 0.5 以下</div><div class="d">日常高频用不心疼</div></div>
+<div class="box hot"><div class="n">什么时候别用</div><div class="t">长链路、超长合同、复杂代码</div><div class="d">该换 Kimi 或 GLM 旗舰就换，别硬扛</div></div>
+      </div>
+      <div class="vid"><img src="imgs/model/05.jpg" style="max-height:78vh;max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(31,35,41,.18)"></div>
+    </div>
+  </div>
+</section>
+<section class="pane" data-k="m5">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">08-5 · 积分折算成钱</div>
+        <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">积分到底<em>值多少钱</em></h2>
+        
+<table>
+  <tr><th>买法</th><th>价格</th><th>积分</th><th>每积分</th></tr>
+  <tr><td>个人·标准包月</td><td>70 元</td><td>4,000</td><td style="color:var(--a2);font-weight:700">0.0175</td></tr>
+  <tr><td>个人·旗舰包年</td><td>6,720 元</td><td>50,000/月</td><td style="color:var(--a2);font-weight:700">0.0112</td></tr>
+  <tr><td>Token Plan</td><td>39 / 299 元</td><td>780 / 5,980</td><td style="color:var(--a2);font-weight:700">0.05</td></tr>
+  <tr><td>企业加量包</td><td>480 元</td><td>10,000</td><td style="color:var(--a2);font-weight:700">0.048</td></tr>
+  <tr><td>企业席位</td><td>198 元/人/月</td><td>2,000</td><td style="color:var(--a2);font-weight:700">0.099</td></tr>
+</table>
+<div class="box"><div class="n">公式</div><div class="t">消耗 = 单价 × 倍率 × 复杂度</div><div class="d">一次 2,000 积分的任务 ≈ 35 元；用 Kimi-K3 ≈ 57 元。一天三次，一个月差两千</div></div>
+      </div>
+      <div class="vid"><img src="imgs/model/06.jpg" style="max-height:78vh;max-width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(31,35,41,.18)"></div>
+    </div>
+  </div>
+</section>
+<section class="pane" data-k="m6">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="kick">08-6 · 省积分</div>
+    <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">五个现在就能省下来的动作</h2>
+    <table>
+      <tr><th>#</th><th>做什么</th><th>省在哪</th></tr>
+      <tr><td>1</td><td>默认模型从旗舰改成 <b>Flash 档</b></td><td>同样一句话，直接省 5–20 倍</td></tr>
+      <tr><td>2</td><td>长任务才开 1M 上下文模型</td><td>长上下文模型单价本来就高</td></tr>
+      <tr><td>3</td><td>把固定规矩写进专家，别每次重讲</td><td>少来回、少重试</td></tr>
+      <tr><td>4</td><td>批量活合并成一次跑</td><td>省掉重复的上下文开销</td></tr>
+      <tr><td>5</td><td>每周看一次积分明细</td><td>发现异常消费的模型</td></tr>
+    </table>
+    <div class="box warn"><div class="n">反过来，最费积分的三件事</div><div class="t">旗舰干日常、反复重问、让 AI 读长材料只问一句</div><div class="d">这三件占了大头</div></div>
+  </div>
+</section>
+<section class="pane" data-k="m7">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="kick">08-7 · 速查卡</div>
+    <h2 style="font-size:clamp(21px,min(2.4vw,3.6vh),48px)">贴在显示器边上那张</h2>
+    <div class="grid2">
+      <div class="box"><div class="n">挑模型</div><div class="d" style="font-size:14px;line-height:1.8">日常 → Flash 档（0.08–0.17）<br>长文 → 1M 上下文那批<br>要最强 → Kimi-K3，慎用<br>拿不准 → Auto，但记得看账单</div></div>
+      <div class="box"><div class="n">算成本</div><div class="d" style="font-size:14px;line-height:1.8">个人订阅：1 分 ≈ 0.011–0.0175 元<br>Token Plan：1 分 = 0.05 元<br>企业席位：1 分 ≈ 0.099 元<br><b>消耗 = 单价 × 倍率 × 复杂度</b></div></div>
+    </div>
+    <div class="grid3">
+      <div class="box"><div class="n">一句话</div><div class="d">换轻量模型，比省字数有效得多</div></div>
+      <div class="box"><div class="n">一个动作</div><div class="d">今天就把默认模型改到 Flash 档</div></div>
+      <div class="box"><div class="n">一个习惯</div><div class="d">每周花两分钟看积分明细</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="pane" data-k="6">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">10 · 案例拆解 · 视频号</div>
+        <h1 style="font-size:clamp(20px,min(2.3vw,3.4vh),46px)">视频号：<em>自动发布 + 自动回复</em></h1>
+        <p class="lead" style="font-size:12.5px">内容在云端生成，成品落到微信后台，评论再回到同一个后台。</p>
+        <div class="box"><div class="n">前端 · 活从哪来</div><div class="t">选题与素材</div><div class="d">一个想法、一段素材、几张图。<b>选题留给人</b></div></div>
+        <div class="box"><div class="n">中端 · 谁干</div><div class="t">云端模型</div><div class="d">写文案、出封面、生成口播稿——走 API，最快最便宜</div></div>
+        <div class="box"><div class="n">后端 · 成品到哪</div><div class="t">视频号助手后台</div><div class="d">网页版上传发布；「互动管理」回评论与私信</div></div>
+        <div class="grid2" style="gap:9px">
+          <div class="box"><div class="n">打通方式</div><div class="t">发布 B / 回复 C</div><div class="d">发布带登录态；回复只能用登录过的电脑点</div></div>
+          <div class="box warn"><div class="n">卡点</div><div class="t">登录态会掉</div><div class="d">几天不活跃要重扫；节奏太齐会被判机器人</div></div>
+        </div>
+      </div>
+      <div class="vid">
+        <img src="素材视频/视频号自动回复.jpg" style="height:calc(100vh - 210px);width:auto;max-width:100%;border-radius:14px;box-shadow:0 12px 34px rgba(31,35,41,.18)" alt="视频号自动回复">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" data-k="7">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">11 · 案例拆解 · 抖音</div>
+        <h1 style="font-size:clamp(20px,min(2.3vw,3.4vh),46px)">抖音 / TikTok：<em>发得快，盯得更紧</em></h1>
+        <p class="lead" style="font-size:12.5px">结构和视频号一样，风控更严——它的机器行为识别做得更成熟。</p>
+        <div class="box"><div class="n">前端</div><div class="t">选题与素材</div><div class="d">脚本、口播、切片素材</div></div>
+        <div class="box"><div class="n">中端</div><div class="t">云端模型</div><div class="d">写脚本、出字幕、批量出标题</div></div>
+        <div class="box"><div class="n">后端</div><div class="t">创作服务平台</div><div class="d">网页版上传发布、评论区、数据看板</div></div>
+        <div class="grid2" style="gap:9px">
+          <div class="box"><div class="n">打通方式</div><div class="t">B / C 档</div><div class="d">没有面向个人的发布接口</div></div>
+          <div class="box warn"><div class="n">卡点</div><div class="t">矩阵号同 IP 高频</div><div class="d">多号同发、频繁切号直接触发风控</div></div>
+        </div>
+      </div>
+      <div class="vid">
+        <img src="素材视频/TK自动化.jpg" style="height:calc(100vh - 210px);width:auto;max-width:100%;border-radius:14px;box-shadow:0 12px 34px rgba(31,35,41,.18)" alt="TK自动化">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" data-k="7b">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">11b · 案例拆解 · 公众号</div>
+        <h1 style="font-size:clamp(20px,min(2.3vw,3.4vh),46px)">公众号：<em>写完直接进草稿箱</em></h1>
+        <p class="lead" style="font-size:12.5px">这是三段里最"顺"的一条：格式固定、接口最全，人只负责最后一按。</p>
+        <div class="box"><div class="n">前端</div><div class="t">选题与素材</div><div class="d">一个主题、几段素材、几张配图</div></div>
+        <div class="box"><div class="n">中端</div><div class="t">云端模型</div><div class="d">写稿、排版、配图说明、标题备选</div></div>
+        <div class="box"><div class="n">后端</div><div class="t">公众号后台草稿箱</div><div class="d">自动建草稿；群发仍需人在后台确认</div></div>
+        <div class="grid2" style="gap:9px">
+          <div class="box"><div class="n">打通方式</div><div class="t">B 档为主</div><div class="d">素材接口能力有限，排版基本走网页后台</div></div>
+          <div class="box warn"><div class="n">别犯的错</div><div class="t">别让它直接群发</div><div class="d">发出去收不回；草稿箱留人，是这条链的安全阀</div></div>
+        </div>
+      </div>
+      <div class="vid">
+        <img src="素材视频/公众号自动发送.jpg" style="height:calc(100vh - 210px);width:auto;max-width:100%;border-radius:14px;box-shadow:0 12px 34px rgba(31,35,41,.18)" alt="公众号自动发送">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" data-k="8">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">12 · 案例拆解 · 小红书</div>
+        <h1 style="font-size:clamp(20px,min(2.3vw,3.4vh),46px)">小红书：<em>网页版自动化，一定封号</em></h1>
+        <div class="box hot">
+          <div class="n">这条最重要，讲的时候要停住</div>
+          <div class="t" style="font-size:clamp(13px,1.25vw,18px)">浏览器指纹、鼠标轨迹、请求节奏，中一条就封</div>
+          <div class="d">不是"容易封"，是<b>只要用网页版脚本跑发布或回复，迟早封</b>；封了申诉基本没用。</div>
+        </div>
+        <div class="box"><div class="n">前端 · 唯一能自动的</div><div class="t">选题与素材</div><div class="d">写笔记、出封面、批量出标题——这一段走 API，安全</div></div>
+        <div class="box"><div class="n">后端 · 留给人</div><div class="t">手机 App 手动发</div><div class="d">发布和回复都在 App 里做；或用企业号开放平台（能力有限）</div></div>
+        <div class="box"><div class="n">那我们怎么做的</div><div class="t">不碰发布，只做"提醒 + 排期"</div><div class="d">每天 9 点把明天的选题、产品、要拍哪几张图，推到飞书并建日程</div></div>
+      </div>
+      <div class="vid">
+        <div class="pipe">
+          <div class="step"><div class="time">每天 09:00</div><div><div class="t">定时触发</div><div class="d">Mac 上的 launchd 自己醒，不用人点</div></div></div>
+          <div class="ar">↓</div>
+          <div class="step"><div class="time">读排期</div><div><div class="t">schedule.json</div><div class="d">日期、时间、产品、选题、要拍哪几张图</div></div></div>
+          <div class="ar">↓</div>
+          <div class="step"><div class="time">推送</div><div><div class="t">飞书机器人 → 手机</div><div class="d">明天几篇、几点发、拍什么，一条消息说完</div></div></div>
+          <div class="ar">↓</div>
+          <div class="step"><div class="time">建日程</div><div><div class="t">飞书日历自动建</div><div class="d">到点手机响，不靠记性</div></div></div>
+          <div class="note">这套已经真跑了两个多月，一条没漏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" data-k="9">
+  <div class="native" style="padding:clamp(18px,2.6vh,34px) clamp(22px,3vw,52px)">
+    <div class="case">
+      <div class="txt">
+        <div class="kick">13 · 案例拆解 · 云端接入</div>
+        <h1 style="font-size:clamp(20px,min(2.3vw,3.4vh),46px)">有接口的，走<em>云端接入</em></h1>
+        <p class="lead" style="font-size:12.5px">前三个平台只能"点"，那叫<b>本地执行</b>；有接口的系统走<b>云端接入</b>，你不在也照跑。<b>两条路都是自动化，区别只在执行位置。</b></p>
+        <div class="box"><div class="n">前端</div><div class="t">事件 / 表单 / 定时</div><div class="d">飞书表单提交、表格新增一行、每天 9 点</div></div>
+        <div class="box"><div class="n">中端</div><div class="t">云端模型</div><div class="d">处理、判断、生成</div></div>
+        <div class="box"><div class="n">后端</div><div class="t">调开放接口回写</div><div class="d">写回表格、发群消息、建日程、更新商品</div></div>
+        <div class="box warn"><div class="n">两条通道都算自动化</div><div class="t">云端接入 ≠ 唯一正解</div><div class="d">点按式同样能跑完一整条活，只是得开着电脑、得慢。能接接口就接，接不了才点</div></div>
+      </div>
+      <div class="vid">
+        <div class="pipe">
+          <div class="step"><div class="time">触发</div><div><div class="t">飞书表单/表格</div><div class="d">有人提交了一条申请，或多维表新增一行</div></div></div>
+          <div class="ar">↓</div>
+          <div class="step"><div class="time">处理</div><div><div class="t">模型判断与生成</div><div class="d">分类、补全、写摘要、按规则决定下一步</div></div></div>
+          <div class="ar">↓</div>
+          <div class="step"><div class="time">回写</div><div><div class="t">调接口写回去</div><div class="d">更新表格、发群消息、建日程</div></div></div>
+          <div class="ar">↓</div>
+          <div class="step"><div class="time">留痕</div><div><div class="t">日志与回执</div><div class="d">成功留记录，失败提醒人——这一步最容易被省掉</div></div></div>
+          <div class="note">飞书、钉钉、TikTok Shop 都走这条路</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<section class="pane" data-k="10">
+  <div class="native lg">
+    <div class="kick">10 · 轮到你了</div>
+    <h1>把你工作里的活，<em>揪出来、串起来</em></h1>
+    <p class="lead">现在别想"我要学哪个 AI"。想一件具体的活：<b>每周都要干、每次流程一样、干完还得检查一遍</b>的那种。</p>
+    <div class="grid3">
+      <div class="box"><div class="n">第一步 · 揪出来</div><div class="t">写清这件事的三步</div><div class="d">活从哪来（谁给我）→ 我在中间干什么 → 成品交给谁</div></div>
+      <div class="box"><div class="n">第二步 · 判档</div><div class="t">它有接口吗</div><div class="d">有接口→A 能无人值守；有网页后台→B；只有客户端→C 得点</div></div>
+      <div class="box"><div class="n">第三步 · 想外接</div><div class="t">要连哪些软件</div><div class="d">飞书？钉钉？微信？列出来——这就是"通路"</div></div>
+    </div>
+    <div class="grid2">
+      <div class="box warn"><div class="n">为什么要想清楚这个</div><div class="t">不然做不到"手机远程操控"</div><div class="d">AI 得先知道你的前后端长什么样、要接谁，才可能在你看不见的时候把活干完</div></div>
+      <div class="box"><div class="n">今天的最低要求</div><div class="t">手动跑通一次就行</div><div class="d">别一上来就想全自动。先手动跑通，再谈定时</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" data-k="11">
+  <div class="native lg">
+    <div class="kick">11 · 现场演示</div>
+    <h1>同一件事，<em>剥开三层</em></h1>
+    <p class="lead">一份会议速记稿，交给三个版本的小纪。差别不在模型，在规矩和通路。</p>
+    <div class="grid3">
+      <div class="box"><div class="n">① 小纪·裸装 · 2′</div><div class="t">只有身份</div><div class="d">贴进速记稿说"整理成纪要"。它会自己补一句"已决定"——当场指出来</div></div>
+      <div class="box"><div class="n">② 小纪·有手艺 · 4′</div><div class="t">加一本作业手册</div><div class="d">同一份稿，出三件套，末尾自报"决议 5 / 待办 8 / 待确认 3 / 待核实 1"</div></div>
+      <div class="box"><div class="n">③ 小纪·打通了 · 6′</div><div class="t">自己取活自己交</div><div class="d">只说"开始"：从 inbox 取、写 out、推飞书、归档、回执</div></div>
+    </div>
+    <div class="grid2">
+      <div class="box"><div class="n">④ 小回 · 8′</div><div class="t">视频号评论自动回复</div><div class="d">采集 → 分类 → 按话术出稿 → 过闸门 → 回执。只演 draft，别现场真发</div></div>
+      <div class="box"><div class="n">⑤ 收口 · 5′</div><div class="t">回到三层图</div><div class="d">问一句：你们部门哪件事，现在就能按这个顺序拆一遍？</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pane" data-k="12"><iframe src="课件_实操.html"></iframe></section>
+<section class="pane" data-k="13"><iframe src="课件_官方更新.html"></iframe></section>
+<section class="pane" data-k="14"><iframe src="课件_版本怎么选.html"></iframe></section>
+
+</main>
+
+<div class="bar">
+  <button id="navBtn" title="收起/展开目录（B）">☰ 目录</button>
+  <button id="prev">←</button><span id="pos">00 / 15</span><button id="next">→</button>
+  <button id="fsBtn" title="全屏（F）">⛶ 全屏</button>
+</div>
+
+<script>
+  const panes=[...document.querySelectorAll('.pane')];
+  const navs=[...document.querySelectorAll('.side button')];
+  let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(panes.length-1,n));
+    panes.forEach((p,k)=>p.classList.toggle('on',k===i));
+    // 不把焦点送进 iframe，否则方向键会被 iframe 吞掉
+    try{ window.focus(); document.body.focus({preventScroll:true}); }catch(e){}
+    navs.forEach(b=>b.classList.toggle('on', b.dataset.i===panes[i].dataset.k));
+    document.getElementById('pos').textContent=String(i).padStart(2,'0')+' / '+String(panes.length-1).padStart(2,'0');
+  }
+  navs.forEach(b=>b.onclick=()=>{
+    const k=panes.findIndex(p=>p.dataset.k===b.dataset.i); if(k>=0) show(k);
+  });
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  function onKey(e){
+    if(e.target.tagName==='IFRAME') return;
+    const k=e.key;
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){show(i+1);e.preventDefault();return;}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){show(i-1);e.preventDefault();return;}
+    if(k==='Escape'||k==='Home'){show(0);return;}
+    if(k==='b'||k==='B'){toggleNav();return;}
+    if(k==='f'||k==='F'){toggleFS();return;}
+  }
+  window.addEventListener('keydown', onKey, true);
+  document.addEventListener('keydown', onKey, true);
+  const body=document.body;
+  const saved=localStorage.getItem('wb-nav');
+  if(saved==='closed') body.classList.add('nav-collapsed');
+  function toggleNav(){ body.classList.toggle('nav-collapsed');
+    localStorage.setItem('wb-nav', body.classList.contains('nav-collapsed')?'closed':'open'); }
+  document.getElementById('navToggle').onclick=toggleNav;
+  document.getElementById('navBtn').onclick=toggleNav;
+  function toggleFS(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen().catch(()=>{}); }
+    else { document.exitFullscreen().catch(()=>{}); }
+  }
+  document.getElementById('fsBtn').onclick=toggleFS;
+  document.addEventListener('fullscreenchange',()=>{
+    const b=document.getElementById('fsBtn');
+    if(document.fullscreenElement){ b.textContent='⛶ 退出'; body.classList.add('nav-collapsed'); localStorage.setItem('wb-nav','closed'); }
+    else { b.textContent='⛶ 全屏'; }
+  });
+  const nc=document.getElementById('navCollapse'); if(nc) nc.onclick=toggleNav;
+  document.querySelector('.stage').addEventListener('mousedown', e=>{
+    if(e.target.tagName!=='IFRAME'){ setTimeout(()=>{ try{ window.focus(); }catch(err){} }, 0); }
+  });
+  const cover=document.querySelector('.pane[data-k="0"]');
+  if(cover){
+    cover.addEventListener('mousemove',e=>{
+      const r=cover.getBoundingClientRect();
+      const g=document.getElementById('coverGlow'); if(!g) return;
+      g.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      g.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+    });
+  }
+  const hk=location.hash.replace('#','');
+  const hi=hk?panes.findIndex(p=>p.dataset.k===hk):0;
+  show(hi>=0?hi:0);
+</script>
+</body>
+</html>

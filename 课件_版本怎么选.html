@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkBuddy 三个版本，怎么选</title>
+<style>
+  :root{--bg:#F5F7F8;--ink:#1F2329;--dim:#8A929C;--line:#E6EAEE;
+    --a:#16C79A;--b:#3B82F6;--c:#7C3AED;--warn:#D97706;--card:#FFFFFF;--cardline:#E6EAEE}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .wrap{height:100%;display:flex;flex-direction:column;justify-content:flex-start;
+    padding:clamp(16px,2.4vh,32px) clamp(26px,3vw,60px) clamp(14px,2vh,26px);gap:clamp(12px,2.2vh,28px)}
+  .kicker{font-size:clamp(11px,.95vw,14px);letter-spacing:.3em;color:var(--dim)}
+  h1{margin:.3em 0 0;font-size:clamp(23px,2.9vw,42px);font-weight:800;line-height:1.12}
+  h1 em{font-style:normal;color:var(--a)}
+  .sub{color:var(--dim);margin:.45em 0 0;font-size:clamp(11px,1.1vw,16px)}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,22px);flex:0 1 auto;min-height:0;align-items:start}
+  .v{border:1px solid var(--cardline);border-radius:16px;background:var(--card);
+    padding:clamp(14px,2.4vh,28px) clamp(13px,1.3vw,20px);position:relative;
+    display:flex;flex-direction:column;justify-content:flex-start}
+  .v::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:16px 0 0 16px}
+  .v.p::before{background:var(--a)} .v.e::before{background:var(--b)} .v.edu::before{background:var(--c)}
+  .v h3{margin:0;font-size:clamp(14px,1.45vw,21px)}
+  .v .who{color:var(--dim);font-size:clamp(11px,.95vw,13.5px);letter-spacing:.1em;margin-top:.2em}
+  .v ul{margin:.7em 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:.4em}
+  .v li{font-size:clamp(12px,1.12vw,16.5px);line-height:1.5;color:#3D454E}
+  .v li b{color:#1F2329}
+  .price{margin-top:.7em;font-size:clamp(13px,1.2vw,17px);font-weight:800}
+  .v.p .price{color:var(--a)} .v.e .price{color:var(--b)} .v.edu .price{color:var(--c)}
+
+  .advice{border:1px solid rgba(217,119,6,.45);background:rgba(217,119,6,.07);
+    border-radius:14px;padding:clamp(10px,1.6vh,18px) clamp(14px,1.4vw,22px)}
+  .advice b{color:var(--warn);font-size:clamp(12px,1.2vw,17px)}
+  .advice p{margin:.4em 0 0;font-size:clamp(12px,1.12vw,17px);line-height:1.6}
+
+  .trap{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.4vw,22px)}
+  .t{border:1px dashed var(--line);border-radius:12px;padding:clamp(10px,1.4vh,16px) clamp(12px,1.2vw,18px);
+    font-size:clamp(11.5px,1.05vw,15.5px);color:#3D454E;line-height:1.55}
+  .t b{color:#1F2329}
+
+  .foot{margin-top:auto;display:flex;justify-content:space-between;gap:24px;color:var(--dim);
+    font-size:clamp(11px,.95vw,13.5px);border-top:1px solid var(--line);padding-top:.8em;padding-right:120px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">EDITIONS · 三个版本</div>
+    <h1>个人版、企业版、教育公益版，<em>不是三个软件</em></h1>
+    <p class="sub">同一个客户端，靠身份区分——这点最容易搞混</p>
+  </header>
+
+  <div class="cols">
+    <div class="v p">
+      <h3>个人版</h3><div class="who">一个人用 · workbuddy.cn 下载</div>
+      <ul>
+        <li>分 <b>体验 / 标准 / 高级 / 旗舰</b> 四档</li>
+        <li>与 CodeBuddy 共用同一账号和积分池</li>
+        <li>标准版以上可另买加量包</li>
+      </ul>
+      <div class="price">约 99 / 199 / 999 元/月</div>
+    </div>
+
+    <div class="v e">
+      <h3>企业版</h3><div class="who">单位买席位 · 管理员统一管</div>
+      <ul>
+        <li><b>SaaS 企业版</b>：1 席起，约 198 元/人/月</li>
+        <li><b>专有云</b>：100 席起，独立 VPC</li>
+        <li><b>私有化</b>：内网部署，数据不出门</li>
+        <li>能管：模型清单、权限、额度上限、用量</li>
+      </ul>
+      <div class="price">先 SaaS 试点，再按需升级</div>
+    </div>
+
+    <div class="v edu">
+      <h3>教育公益版</h3><div class="who">在职教师 · 免费</div>
+      <ul>
+        <li><b>每月 2000 积分</b>，每月 1 日补满（补满≠叠加）</li>
+        <li>最长领 12 个月，不能签到领积分</li>
+        <li>同一 App 里的<b>独立身份</b>：账号、积分、历史、资料库全隔离</li>
+        <li>申领走「腾讯WorkBuddy / 腾讯SSV」公众号，约 3 个工作日</li>
+      </ul>
+      <div class="price">0 元（需在职证明）</div>
+    </div>
+  </div>
+
+  <div class="advice">
+    <b>你们这种单位怎么选</b>
+    <p>先开 <b>SaaS 企业版，1 席起，挑一个部门 5–10 人试点</b>；碰到内网系统或数据不能出门，再升专有云／私有化。<b>别一上来全公司买席位</b>——失败案例几乎都是"发了账号没人用"，不是"买少了"。</p>
+  </div>
+
+  <div class="trap">
+    <div class="t"><b>坑一：选错套件。</b>企业版要选 Buddy One（手机号/SSO）还是企微联合套件（只能企微扫码），<b>建好之后不能改</b>。</div>
+    <div class="t"><b>坑二：身份切错。</b>教育版登录必须用登记手机号，用微信扫码会直接进个人版。</div>
+  </div>
+
+  <div class="foot"><span>价格与名称官方调整频繁，以 workbuddy.cn 与腾讯云产品页当前报价为准</span><span>课上演示用的是个人版</span></div>
+</div>
+</body>
+</html>

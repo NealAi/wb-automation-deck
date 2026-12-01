@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轮到你了：配出你自己的那一个</title>
+<style>
+  :root{--bg:#F5F7F8;--ink:#1F2329;--dim:#8A929C;--line:#E6EAEE;
+    --a:#16C79A;--warn:#D97706;--card:#FFFFFF;--cardline:#E6EAEE}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","STHeiti",system-ui,sans-serif}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+    padding:clamp(18px,2.6vh,34px) clamp(26px,3vw,60px);gap:clamp(10px,1.8vh,22px)}
+  .slide.on{display:flex}
+  .kicker{font-size:clamp(11px,.95vw,14px);letter-spacing:.3em;color:var(--dim)}
+  h1{margin:.3em 0 0;font-size:clamp(23px,2.9vw,42px);font-weight:800;line-height:1.12}
+  h1 em{font-style:normal;color:var(--a)}
+  .sub{color:var(--dim);margin:.45em 0 0;font-size:clamp(11px,1.1vw,16px)}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,18px);flex:0 1 auto;grid-auto-rows:auto;align-content:center}
+  .step{border:1px solid var(--cardline);border-radius:16px;background:var(--card);
+    padding:clamp(16px,2.2vh,26px) clamp(13px,1.3vw,20px);display:flex;flex-direction:column;justify-content:flex-start;gap:.5em}
+  .step .n{font-size:clamp(12px,1.05vw,15px);letter-spacing:.2em;color:var(--a)}
+  .step b{font-size:clamp(15px,1.5vw,23px)}
+  .step span{color:var(--dim);font-size:clamp(12px,1.12vw,16px);line-height:1.65}
+  .step.wide{grid-column:1 / -1;justify-content:center;border-color:rgba(22,199,154,.35);background:rgba(22,199,154,.06)}
+  .step .err{color:#8A929C;border-top:1px dashed var(--line);padding-top:.6em;font-size:clamp(9.5px,.9vw,13px)}
+
+  .time{display:flex;gap:clamp(8px,1vw,16px);flex-wrap:wrap;margin-top:6px}
+  .t{border:1px dashed var(--line);border-radius:10px;padding:.4em .9em;
+    font-size:clamp(10px,.95vw,13px);color:var(--ink)}
+  .t b{color:var(--a)}
+
+  .card{border:1px solid var(--cardline);border-radius:14px;background:var(--card);
+    padding:clamp(12px,1.8vh,22px) clamp(14px,1.4vw,24px)}
+  .card h3{margin:0 0 .5em;font-size:clamp(12px,1.15vw,17px);color:var(--a)}
+  .card p{margin:.35em 0;font-size:clamp(12px,1.12vw,16px);line-height:1.65}
+  .card{display:flex;flex-direction:column;justify-content:center}
+  .ex{color:#8ea0b5;font-size:clamp(9.5px,.92vw,13px);border-left:2px solid rgba(22,199,154,.4);padding-left:.7em;line-height:1.6}
+  .mono{font-family:ui-monospace,Menlo,monospace;background:#F0F3F5;
+    border-radius:6px;padding:.12em .4em;font-size:.94em}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,22px);flex:1 1 auto;min-height:0}
+  .foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--dim);
+    font-size:clamp(9.5px,.82vw,12px);border-top:1px solid var(--line);padding-top:.7em}
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <div>
+    <div class="kicker">HANDS-ON</div>
+    <h1>轮到你了：<em>配出你自己的那一个</em></h1>
+    <p class="sub">不讲新东西了。就从你岗位上最烦的那件重复活开始</p>
+  </div>
+
+  <div class="steps">
+    <div class="step"><span class="n">STEP 1</span><b>挑一件活</b><span>你每周都要干、每次流程都一样、干完还要检查一遍的那种。写不出来就想想：这周你复制粘贴过什么。</span><span class="err">常见错：挑了「整理一下资料」这种说不清的活。要挑有明确输入、明确产出的。</span></div>
+    <div class="step"><span class="n">STEP 2</span><b>写身份</b><span>给它起个名，一句话说清它是谁：「你是 XX 部的 XX 员，专门负责把 A 变成 B」。别写形容词，写职责。</span><span class="err">常见错：写成「你是专业的 AI 助手」。没人知道它该干什么。</span></div>
+    <div class="step"><span class="n">STEP 3</span><b>加三条规矩</b><span>格式怎么定、哪些不许编、拿不准怎么办。三条就够，多写它记不住。<b>这三条就是"手艺"。</b></span><span class="err">常见错：一口气写二十条，它一条也没遵守。三条起步，跑通了再加。</span></div>
+    <div class="step"><span class="n">STEP 4</span><b>跑一次，验收</b><span>拿你上周的真实材料跑。看它错在哪，把错的地方变成第四条规矩。跑两轮，才算成。</span><span class="err">常见错：拿自己编的例子跑，当然对。要用上周的真实材料。</span></div>
+  </div>
+
+  <div class="step wide">
+    <span class="n">STEP 5</span>
+    <b>把你的专家交给旁边的人，让他用他自己的材料跑一次</b>
+    <span>他跑不通，不是你讲得不好，是规矩没写清。这一步专治"只有我自己会用"。</span>
+  </div>
+
+  <div class="steps" style="margin-top:4px">
+    <div class="step"><span class="n">带什么</span><b>一台能开 WorkBuddy 的电脑</b><span>提前装好、登录好，现场不折腾环境。</span></div>
+    <div class="step"><span class="n">带什么</span><b>你上周真干过的一份材料</b><span>不要用我编的例子，用你自己的活，跑出来才有意义。</span></div>
+    <div class="step"><span class="n">带什么</span><b>一个你问过别人的问题</b><span>你手上那件"每次都问同一个人"的事，就是最好的选题。</span></div>
+  </div>
+  <div class="foot"><span>不追求全自动。今天只要求：手动跑通一次</span><span>1 / 2 · →</span></div>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="kicker">TEMPLATE · 照着填</div>
+    <h1>任务卡：四句话把你的活说清楚</h1>
+    <p class="sub">填完直接粘进 WorkBuddy 新建专家，就是你的第一个</p>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>① 身份</h3>
+      <p>你是 <span class="mono">［部门］</span> 的 <span class="mono">［岗位］</span>，专门负责 <span class="mono">［把什么变成什么］</span>。</p>
+      <p class="ex">例：你是运营中心的会议记录员，专门负责把速记稿变成能直接发群的纪要。</p>
+      <h3 style="margin-top:1em">② 输入</h3>
+      <p>我每次给你的是 <span class="mono">［文件/截图/一段话］</span>，里面通常有 <span class="mono">［哪几类信息］</span>。</p>
+      <h3 style="margin-top:1em">③ 输出</h3>
+      <p>你要交给我一份 <span class="mono">［什么格式］</span>，必须包含 <span class="mono">［哪几节］</span>，顺序不能变。</p>
+    </div>
+
+    <div class="card">
+      <h3>④ 三条规矩（最重要）</h3>
+      <p><b>不许编：</b>原文没有的，一个字都不加；拿不准的单独列出来。</p>
+      <p><b>格式死：</b>节名、顺序、字段固定，不许自己发明。</p>
+      <p><b>缺项要问：</b>少了责任人、时限这种关键信息，先问我，别自己填。</p>
+      <p class="ex">例：① 没写过的字一个不加 ② 五节固定：会议信息／已议定／待办／待确认／下一步 ③ 责任人或时限缺一个，就不进待办表。</p>
+      <h3 style="margin-top:1em">验收（自己打分）</h3>
+      <p>能不能直接发出去？要改几处？改的地方，是它错了，还是我规矩没写清？</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>写不出来的，把嘴张开问——但先自己写一版，写错比不写强</span><span>2 / 2 · ←</span></div>
+</section>
+
+<div class="hint" style="position:fixed;right:18px;bottom:12px;color:#8A929C;font-size:11px">← → 翻页</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));}
+  if(location.hash==='#2'){show(1);}
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){show(i+1);e.preventDefault();}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(i-1);e.preventDefault();}
+    if(e.key==='Home'){show(0);}
+  });
+</script>
+</body>
+</html>
